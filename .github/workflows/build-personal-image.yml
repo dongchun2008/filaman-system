@@ -1,0 +1,54 @@
+name: Build personal Chinese server image
+on:
+  push:
+    branches: [codex/build-81a660ee]
+permissions:
+  contents: read
+jobs:
+  build:
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - runner: ubuntu-24.04
+            arch: amd64
+          - runner: ubuntu-24.04-arm
+            arch: arm64
+    runs-on: ${{ matrix.runner }}
+    env:
+      IMAGE: filaman-system:3.11.0-zh-81a660ee
+      ARCH: ${{ matrix.arch }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: 81a660ee9e0cadf86e6ea8e9de0040244ad35eee
+          persist-credentials: false
+      - name: Build from the merged revision
+        run: |
+          node frontend/scripts/check-zh-cn.mjs
+          printf '%s\n' 'DEBUG=false' 'DATABASE_URL=sqlite+aiosqlite:////app/data/filaman.db' > .env
+          docker build --label org.opencontainers.image.revision="$(git rev-parse HEAD)" -t "$IMAGE" .
+          test "$(docker image inspect --format '{{.Architecture}}' "$IMAGE")" = "$ARCH"
+      - name: Verify server startup and Chinese bundle
+        run: |
+          export SECRET_KEY="$(openssl rand -hex 32)" CSRF_SECRET_KEY="$(openssl rand -hex 32)" OIDC_ENC_KEY="$(openssl rand -hex 32)" ADMIN_PASSWORD="$(openssl rand -hex 24)"
+          docker run -d --name smoke -p 127.0.0.1:18083:8000 -e SECRET_KEY -e CSRF_SECRET_KEY -e OIDC_ENC_KEY -e ADMIN_PASSWORD -e ADMIN_EMAIL=smoke@example.test -e WEB_CONCURRENCY=1 "$IMAGE"
+          for i in $(seq 1 100); do
+            if curl -fsS http://127.0.0.1:18083/health >/dev/null 2>&1; then break; fi
+            sleep 2
+          done
+          curl -fsS http://127.0.0.1:18083/health >/dev/null
+          curl -fsSL http://127.0.0.1:18083/login >/dev/null
+          docker exec smoke sh -c 'grep -lF "zh-CN" /app/static/_astro/i18n*.js >/dev/null'
+      - name: Export verified image
+        run: |
+          mkdir out
+          file="filaman-system-3.11.0-zh-81a660ee-linux-$ARCH.tar.gz"
+          docker save "$IMAGE" | gzip -1 > "out/$file"
+          (cd out && sha256sum "$file" > "$file.sha256")
+      - uses: actions/upload-artifact@v4
+        with:
+          name: filaman-system-zh-linux-${{ matrix.arch }}
+          path: out/
+          compression-level: 0
+          retention-days: 7
