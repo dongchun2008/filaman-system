@@ -12,17 +12,17 @@ export interface FirmwareVersionNotes {
 }
 export interface FirmwareChangelog { versions: FirmwareVersionNotes[]; stale: boolean }
 
-interface TypeStyle { icon: string; color: string; de: string; en: string; fr: string }
+interface TypeStyle { icon: string; color: string; de: string; en: string; fr: string; 'zh-CN': string }
 
 const typeLabels: Record<string, TypeStyle> = {
-  feature: { icon: '✦', color: 'var(--success-text, #22c55e)', de: 'Neu', en: 'New', fr: 'Nouveau' },
-  fix: { icon: '✓', color: 'var(--info-text, #3b82f6)', de: 'Behoben', en: 'Fixed', fr: 'Corrigé' },
-  change: { icon: '↻', color: 'var(--warning-text, #f59e0b)', de: 'Geändert', en: 'Changed', fr: 'Modifié' },
-  breaking: { icon: '!', color: 'var(--error-text, #ef4444)', de: 'Breaking', en: 'Breaking', fr: 'Rupture' },
-  security: { icon: '⚠', color: 'var(--error-text, #ef4444)', de: 'Sicherheit', en: 'Security', fr: 'Sécurité' },
-  improved: { icon: '↑', color: 'var(--accent, #6366f1)', de: 'Verbessert', en: 'Improved', fr: 'Amélioré' },
-  removed: { icon: '−', color: 'var(--text-muted, #6b7280)', de: 'Entfernt', en: 'Removed', fr: 'Supprimé' },
-  warning: { icon: '⚠', color: 'var(--warning-text, #f59e0b)', de: 'Hinweis', en: 'Notice', fr: 'Remarque' },
+  feature: { icon: '✦', color: 'var(--success-text, #22c55e)', de: 'Neu', en: 'New', fr: 'Nouveau', 'zh-CN': '新增' },
+  fix: { icon: '✓', color: 'var(--info-text, #3b82f6)', de: 'Behoben', en: 'Fixed', fr: 'Corrigé', 'zh-CN': '修复' },
+  change: { icon: '↻', color: 'var(--warning-text, #f59e0b)', de: 'Geändert', en: 'Changed', fr: 'Modifié', 'zh-CN': '变更' },
+  breaking: { icon: '!', color: 'var(--error-text, #ef4444)', de: 'Breaking', en: 'Breaking', fr: 'Rupture', 'zh-CN': '不兼容变更' },
+  security: { icon: '⚠', color: 'var(--error-text, #ef4444)', de: 'Sicherheit', en: 'Security', fr: 'Sécurité', 'zh-CN': '安全' },
+  improved: { icon: '↑', color: 'var(--accent, #6366f1)', de: 'Verbessert', en: 'Improved', fr: 'Amélioré', 'zh-CN': '改进' },
+  removed: { icon: '−', color: 'var(--text-muted, #6b7280)', de: 'Entfernt', en: 'Removed', fr: 'Supprimé', 'zh-CN': '移除' },
+  warning: { icon: '⚠', color: 'var(--warning-text, #f59e0b)', de: 'Hinweis', en: 'Notice', fr: 'Remarque', 'zh-CN': '提示' },
 }
 // Synonyme, die in aelteren Changelog-Eintraegen vorkommen
 typeLabels.added = typeLabels.feature
@@ -34,7 +34,7 @@ export function typeStyle(type: string): TypeStyle {
 
 export function typeLabel(type: string, lang: string): string {
   const style = typeStyle(type)
-  return style[lang as 'de' | 'en' | 'fr'] || style.en
+  return style[lang as 'de' | 'en' | 'fr' | 'zh-CN'] || style.en
 }
 
 /** Language choice: requested language, then English, then German. */

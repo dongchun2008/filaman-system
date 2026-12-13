@@ -4,6 +4,7 @@ import { fileURLToPath } from 'node:url'
 
 import de from '../i18n/de.json'
 import en from '../i18n/en.json'
+import zhCN from '../i18n/zh-CN.json'
 // French (fr) locale — contributed by Nanostra (Frédéric Dubus)
 import fr from '../i18n/fr.json'
 
@@ -117,6 +118,7 @@ describe('catalog parity with en', () => {
   const locales = [
     ['de', de],
     ['fr', fr],
+    ['zh-CN', zhCN],
   ] as const
 
   it.each(locales)('%s has exactly the keys of en', (_locale, catalog) => {

@@ -205,7 +205,12 @@ try {
       assert.ok(JSON.parse(await json.inputValue()).template.includes('{filament.extruder_temp_range_c|unit}{filament.bed_temp_range_c}'), 'The next field stays outside the first field with a unit')
       await surface.locator('[data-label-element-id="text"]').press('Escape')
       for (const inline of [false, true]) {
-        if (inline) await surface.locator('[data-label-element-id="text"]').dblclick()
+        if (inline) {
+          const textElement = surface.locator('[data-label-element-id="text"]')
+          await textElement.dblclick()
+          // A double-click can select an existing field. Append at a collapsed caret.
+          await textElement.press('Control+End')
+        }
         assert.equal(await surface.locator('[data-label-text-editing]').count(), Number(inline))
         const artwork = surface.locator('[data-label-svg-raster]')
         const previousSource = await artwork.getAttribute('src')

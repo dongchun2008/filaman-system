@@ -49,6 +49,7 @@ describe('rendering', () => {
   it('labels types incl. synonyms and French, unknown types as changed', () => {
     expect(typeLabel('added', 'fr')).toBe('Nouveau')
     expect(typeLabel('improvement', 'de')).toBe('Verbessert')
+    expect(typeLabel('added', 'zh-CN')).toBe('新增')
     expect(typeLabel('weird', 'en')).toBe('Changed')
     expect(typeLabel('__proto__', 'en')).toBe('Changed')
   })

@@ -21,6 +21,7 @@ describe('analytics helpers', () => {
   it('formats month labels per language', () => {
     expect(formatMonthLabel('2026-05', 'en')).toContain('26')
     expect(formatMonthLabel('2026-05', 'de').toLowerCase()).toContain('mai')
+    expect(formatMonthLabel('2026-05', 'zh-CN')).toContain('5月')
     expect(formatMonthLabel('bad', 'en')).toBe('bad')
   })
 
