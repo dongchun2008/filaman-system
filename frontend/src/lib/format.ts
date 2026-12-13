@@ -1,7 +1,7 @@
 export function formatPrice(value: number | null | undefined, currency: string, exact = false): string {
   if (value == null) return '–';
   const lang = localStorage.getItem('lang') || 'en';
-  const locale = lang === 'de' ? 'de-DE' : 'en-US';
+  const locale = lang === 'zh-CN' ? 'zh-CN' : lang === 'de' ? 'de-DE' : 'en-US';
   const formatter = new Intl.NumberFormat(locale, { style: 'currency', currency });
   if (!exact || Number(value.toFixed(formatter.resolvedOptions().maximumFractionDigits)) === value) return formatter.format(value);
   return new Intl.NumberFormat(locale, {

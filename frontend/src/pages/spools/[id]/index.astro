@@ -1983,7 +1983,7 @@ const { id } = Astro.params
           // Printer name + slot count
           html += `<div style="min-width:80px;">` +
             `<div style="font-size:0.8rem;font-weight:600;white-space:nowrap;">${escapeExtraFieldHtml(printer.name)}</div>` +
-            `<div style="font-size:0.65rem;color:var(--text-muted);">${slots.length} Slots</div>` +
+            `<div style="font-size:0.65rem;color:var(--text-muted);">${t('printers.slots', { count: slots.length })}</div>` +
             `</div>`
 
           // Toolheads

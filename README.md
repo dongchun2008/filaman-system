@@ -1,5 +1,7 @@
 # FilaMan - Filament Management System
 
+[简体中文版使用与升级说明](docs/zh-CN.md)
+
 ### Support the FilaMan Project
 [![ko-fi](https://ko-fi.com/img/githubbutton_sm.svg)](https://ko-fi.com/X8X51V6SLP)
 
